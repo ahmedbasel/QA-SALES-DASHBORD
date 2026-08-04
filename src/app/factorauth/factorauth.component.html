@@ -1,0 +1,65 @@
+<div class="min-h-screen flex items-center justify-center bg-gray-50/50 px-4 font-sans antialiased">
+  
+  <div class="w-full max-w-md bg-white rounded-[2.5rem] shadow-2xl shadow-indigo-100/50 border border-slate-100 p-10 relative overflow-hidden text-center">
+    
+    <div class="absolute -top-20 -left-20 w-40 h-40 bg-indigo-50 rounded-full blur-3xl opacity-60"></div>
+
+    <div class="relative z-10 mb-10">
+      <div class="w-16 h-16 bg-gradient-to-tr from-indigo-600 to-violet-500 rounded-2xl flex items-center justify-center text-white shadow-xl shadow-indigo-200 mx-auto mb-6 -rotate-3">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4" />
+        </svg>
+      </div>
+      <h2 class="text-3xl font-extrabold text-slate-800 tracking-tight">Security Check</h2>
+      <p class="text-slate-400 text-sm mt-3 font-medium leading-relaxed px-4">
+        We've sent a verification code to your email. Please enter it below to continue.
+      </p>
+    </div>
+
+    <form [formGroup]="OTP" (ngSubmit)="getdata(OTP)" class="space-y-6 relative z-10">
+
+      <div class="space-y-2">
+        <label class="text-xs font-bold text-slate-500 uppercase tracking-[0.2em] ml-1 block text-left">
+          Verification Code
+        </label>
+        <div class="relative group">
+          <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-indigo-500 transition-colors border-r pr-3 border-slate-100">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+          </span>
+          <input formControlName="code" type="text" placeholder="Enter 6-digit code"
+            class="w-full pl-16 pr-4 py-4 bg-slate-50 border-none ring-1 ring-slate-200 rounded-2xl text-base font-bold tracking-[0.3em] placeholder:tracking-normal placeholder:font-medium focus:ring-2 focus:ring-indigo-500 focus:bg-white outline-none transition-all text-slate-700">
+        </div>
+      </div>
+
+      <input hidden formControlName="userEmail" type="email">
+
+      <div class="pt-2">
+        <button type="submit"
+          class="w-full bg-indigo-600 text-white rounded-2xl py-4 font-bold text-base shadow-lg shadow-indigo-100 hover:bg-indigo-700 hover:-translate-y-1 active:scale-[0.98] transition-all duration-300">
+          Verify & Login
+        </button>
+      </div>
+
+      <div class="pt-4">
+        <p class="text-xs text-slate-400 font-medium">
+          Didn't receive the code? 
+          <button type="button" class="text-indigo-600 font-bold hover:underline ml-1">Resend Code</button>
+        </p>
+      </div>
+
+      @if (iserror) {
+         <div class="bg-rose-50 border border-rose-100 rounded-2xl p-4 flex items-center gap-3">
+          <div class="p-2 bg-white rounded-xl shadow-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-rose-600" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" />
+            </svg>
+          </div>
+          <span class="text-xs font-bold text-rose-700">Invalid Code  Please try again.</span>
+        </div>
+      }
+    </form>
+  </div>
+
+</div>

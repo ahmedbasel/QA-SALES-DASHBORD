@@ -1,0 +1,180 @@
+<div class="overflow-hidden bg-white rounded-3xl shadow-sm border border-slate-200/80 p-3 sm:p-6 transition-all duration-300">
+
+
+  @if (statusOpen) {
+    <div class="flex flex-col items-center justify-center py-20 space-y-4">
+      <div class="w-10 h-10 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin"></div>
+      <h3 class="text-slate-500 font-semibold text-sm animate-pulse">Loading appointment dates...</h3>
+    </div>
+  } 
+
+  
+  @else if (appion.length > 0) {
+   
+    <div class="block md:hidden space-y-4">
+      @for (x of appion; track $index) {
+        <div class="bg-slate-50/70 rounded-2xl p-4 border border-slate-200/80 space-y-3.5 transition-all active:scale-[0.99]">
+          
+          <!-- Top Row: Index, Factory Name & Status -->
+          <div class="flex items-start justify-between gap-2 border-b border-slate-200/60 pb-3">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-mono font-bold text-slate-400 bg-white px-2 py-0.5 rounded-md border border-slate-200">
+                #{{ $index + 1 }}
+              </span>
+              <h4 class="text-sm font-bold text-slate-800">{{ x.factoryName }}</h4>
+            </div>
+
+            
+            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider shrink-0"
+                  [class]="{
+                    'bg-emerald-100 text-emerald-700': x.status === 'Accepted',
+                    'bg-amber-100 text-amber-700': x.status === 'Pending',
+                    'bg-rose-100 text-rose-700': x.status !== 'Accepted' && x.status !== 'Pending'
+                  }">
+              {{ x.status }}
+            </span>
+          </div>
+
+        
+          <div class="flex items-center justify-between gap-2 pt-0.5">
+            <div class="flex flex-col">
+              <span class="text-xs font-bold text-slate-700 flex items-center gap-1">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+                {{ x.dateOfAppointment }}
+              </span>
+              <span class="text-[11px] font-medium text-slate-400 pl-4 mt-0.5">{{ x.timeOfAppointment }}</span>
+            </div>
+
+            <button (click)="ApprovedITP(x.id); $event.stopPropagation()" 
+              class="inline-flex items-center gap-1.5 text-indigo-600 hover:text-indigo-700 font-bold text-xs bg-indigo-50 hover:bg-indigo-100/80 px-3 py-1.5 rounded-xl transition-all active:scale-95 shrink-0">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a2 2 0 002 2h12a2 2 0 002-2v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              <span>ITP File</span>
+            </button>
+          </div>
+
+         
+          @if (x.status === 'Pending') {
+            <div class="pt-2 border-t border-slate-200/60 flex items-center gap-2">
+              <button (click)="confirmAppointment(x.id)"
+                class="flex-1 py-2 bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs rounded-xl shadow-sm flex items-center justify-center gap-1.5 active:scale-95 transition-all">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>Confirm</span>
+              </button>
+
+              <button (click)="rejectAppointment(x.id)"
+                class="flex-1 py-2 bg-rose-500 hover:bg-rose-600 text-white font-bold text-xs rounded-xl shadow-sm flex items-center justify-center gap-1.5 active:scale-95 transition-all">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+                <span>Reject</span>
+              </button>
+            </div>
+          }
+
+        </div>
+      }
+    </div>
+
+   
+    <div class="hidden md:block overflow-x-auto">
+      <table class="w-full border-separate border-spacing-y-3">
+        <thead>
+          <tr class="text-slate-400 text-xs uppercase tracking-widest">
+            <th class="px-6 py-3 text-left font-bold">#</th>
+            <th class="px-6 py-3 text-left font-bold">Factory</th>
+            <th class="px-6 py-3 text-left font-bold">Date & Time</th>
+            <th class="px-6 py-3 text-left font-bold">Files</th>
+            <th class="px-6 py-3 text-left font-bold">Status</th>
+            <th class="px-6 py-3 text-center font-bold">Actions</th>
+          </tr>
+        </thead>
+        <tbody class="before:block before:h-1">
+          @for (x of appion; track $index) {
+            <tr class="group bg-white hover:bg-slate-50/80 border border-slate-100 rounded-2xl transition-all duration-200">
+              
+              <td class="px-6 py-4 text-xs font-mono font-bold text-slate-400 rounded-l-2xl border-y border-l border-slate-200/60">
+                {{ $index + 1 }}
+              </td>
+
+              <td class="px-6 py-4 border-y border-slate-200/60">
+                <span class="text-sm font-bold text-slate-700">{{ x.factoryName }}</span>
+              </td>
+
+              <td class="px-6 py-4 border-y border-slate-200/60">
+                <div class="flex flex-col">
+                  <span class="text-sm font-bold text-slate-700">{{ x.dateOfAppointment }}</span>
+                  <span class="text-[11px] font-medium text-slate-400 mt-0.5">{{ x.timeOfAppointment }}</span>
+                </div>
+              </td>
+
+              <td class="px-6 py-4 border-y border-slate-200/60">
+                <button (click)="ApprovedITP(x.id); $event.stopPropagation()" 
+                  class="inline-flex items-center gap-1.5 text-indigo-600 hover:text-indigo-700 font-bold text-xs bg-indigo-50 hover:bg-indigo-100/80 px-3 py-1.5 rounded-xl transition-all active:scale-95">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a2 2 0 002 2h12a2 2 0 002-2v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                  </svg>
+                  <span>ITP File</span>
+                </button>
+              </td>
+
+              <td class="px-6 py-4 border-y border-slate-200/60">
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider"
+                      [class]="{
+                        'bg-emerald-100 text-emerald-700': x.status === 'Accepted',
+                        'bg-amber-100 text-amber-700': x.status === 'Pending',
+                        'bg-rose-100 text-rose-700': x.status !== 'Accepted' && x.status !== 'Pending'
+                      }">
+                  {{ x.status }}
+                </span>
+              </td>
+
+              <td class="px-6 py-4 rounded-r-2xl border-y border-r border-slate-200/60">
+                <div class="flex justify-center items-center gap-2">
+                  @if (x.status === 'Pending') {
+                    <button (click)="confirmAppointment(x.id)"
+                      class="p-2 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl shadow-md shadow-emerald-100 transition-all active:scale-90"
+                      title="Confirm Appointment">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                      </svg>
+                    </button>
+                    <button (click)="rejectAppointment(x.id)"
+                      class="p-2 bg-rose-500 hover:bg-rose-600 text-white rounded-xl shadow-md shadow-rose-100 transition-all active:scale-90"
+                      title="Reject Appointment">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
+                      </svg>
+                    </button>
+                  } @else {
+                    <span class="text-xs text-slate-300 italic font-medium select-none">No actions</span>
+                  }
+                </div>
+              </td>
+
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+
+  <!-- Empty State -->
+  @else {
+    <div class="flex flex-col items-center justify-center py-16 sm:py-20 space-y-3">
+      <div class="w-14 h-14 sm:w-16 sm:h-16 bg-slate-100 rounded-full flex items-center justify-center text-slate-400">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 sm:h-8 sm:w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+        </svg>
+      </div>
+      <h3 class="text-slate-800 font-bold text-base">No dates found</h3>
+      <p class="text-slate-400 text-xs text-center px-4">There are no scheduled appointments available right now.</p>
+    </div>
+  }
+
+</div>

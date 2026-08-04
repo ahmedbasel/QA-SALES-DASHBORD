@@ -1,0 +1,240 @@
+<div class="max-w-5xl mx-auto px-4 py-8">
+
+
+  <!-- Header -->
+  <div class="flex items-center justify-between mb-8">
+
+    <div>
+      <h2 class="text-3xl font-bold text-slate-800">
+        Notifications
+      </h2>
+
+      <p class="text-slate-500 mt-1">
+        Stay updated with your latest activities.
+      </p>
+    </div>
+
+
+    <div class="relative">
+
+      <div
+        class="w-14 h-14 rounded-2xl bg-indigo-100 flex items-center justify-center">
+
+        <i class="fa-solid fa-bell text-indigo-600 text-2xl"></i>
+
+      </div>
+
+    </div>
+
+
+  </div>
+
+
+
+  @if(notifications.length > 0){
+
+
+    <div class="space-y-4">
+
+
+      @for(notification of notifications; track notification.id){
+
+
+        <div
+          (click)="markNotificationAsRead(notification)"
+          (click)="goToNotification(notification.relatedEntityId)"
+          class="bg-white rounded-2xl shadow-sm border transition-all duration-300 hover:shadow-lg hover:-translate-y-1 cursor-pointer"
+          [class.border-indigo-500]="!notification.isRead"
+          [class.bg-indigo-50]="!notification.isRead">
+
+
+          <div class="p-5">
+
+               
+            <div class="flex gap-4">
+
+
+             
+
+              <div
+                class="w-12 h-12 shrink-0 rounded-xl bg-indigo-100 flex items-center justify-center">
+
+                <i class="fa-solid fa-bell text-indigo-600"></i>
+
+              </div>
+
+
+
+              <!-- Content -->
+
+              <div class="flex-1">
+
+
+                <div class="flex items-center gap-2">
+
+
+                  <h5 class="font-bold text-slate-800">
+
+                    {{notification.title}}
+
+                  </h5>
+
+
+
+                  @if(!notification.isRead){
+
+                    <span
+                      class="px-2 py-1 text-xs rounded-full bg-red-500 text-white">
+
+                      New
+
+                    </span>
+
+                  }
+
+
+                </div>
+
+
+
+                <p class="text-slate-500 mt-2 mb-3">
+
+                  {{notification.message}}
+
+                </p>
+
+
+
+                <small class="text-slate-400">
+
+                  <i class="fa-regular fa-clock mr-1"></i>
+
+                  {{notification.createdAt | date:'MMM d, y • h:mm a'}}
+
+                </small>
+
+
+              </div>
+
+
+            </div>
+
+
+          </div>
+
+
+        </div>
+
+
+      }
+
+
+    </div>
+
+
+
+  } @else {
+
+
+    <div
+      class="bg-white rounded-3xl shadow-sm py-16 text-center">
+
+
+      <div
+        class="w-24 h-24 mx-auto rounded-full bg-slate-100 flex items-center justify-center mb-6">
+
+
+        <i
+          class="fa-regular fa-bell-slash text-4xl text-slate-400">
+        </i>
+
+
+      </div>
+
+
+      <h3 class="text-2xl font-bold text-slate-700">
+
+        No Notifications
+
+      </h3>
+
+
+      <p class="text-slate-500 mt-2">
+
+        You're all caught up.
+
+      </p>
+
+
+    </div>
+
+
+  }
+
+
+
+
+
+  <!-- Pagination -->
+
+  @if(totalPages > 1){
+
+
+    <div class="flex justify-center items-center gap-3 mt-10">
+
+
+      <button
+        (click)="previousPage()"
+        [disabled]="pageNumber === 1"
+        class="px-4 py-2 rounded-xl bg-slate-800 text-white text-sm font-semibold
+        hover:bg-slate-700 transition disabled:opacity-40">
+
+        Previous
+
+      </button>
+
+
+
+
+      @for(page of pages; track page){
+
+
+        <button
+          (click)="goToPage(page)"
+          [class.bg-indigo-600]="pageNumber === page"
+          [class.text-white]="pageNumber === page"
+          class="w-10 h-10 rounded-xl bg-slate-100 text-slate-700 font-bold
+          hover:bg-indigo-100 transition">
+
+
+          {{page}}
+
+
+        </button>
+
+
+      }
+
+
+
+
+      <button
+        (click)="nextPage()"
+        [disabled]="pageNumber === totalPages"
+        class="px-4 py-2 rounded-xl bg-slate-800 text-white text-sm font-semibold
+        hover:bg-slate-700 transition disabled:opacity-40">
+
+
+        Next
+
+
+      </button>
+
+
+    </div>
+
+
+  }
+
+
+</div>

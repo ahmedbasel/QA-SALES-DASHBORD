@@ -1,1 +1,69 @@
 /* You can add global styles to this file, and also import other style files */
+@use 'ngx-toastr/toastr';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+.toast-container .ngx-toastr {
+  width: 350px !important;
+  padding: 18px 20px !important;
+  border-radius: 18px !important;
+  box-shadow: 0 10px 30px rgba(0,0,0,.12) !important;
+  font-family: inherit !important;
+}
+
+
+/* العنوان */
+.toast-title {
+  font-size: 15px !important;
+  font-weight: 800 !important;
+  margin-bottom: 6px !important;
+}
+
+
+/* الرسالة */
+.toast-message {
+  font-size: 13px !important;
+  color: #64748b !important;
+}
+
+
+/* زرار القفل */
+.toast-close-button {
+  font-size: 20px !important;
+  opacity: .5;
+}
+
+
+/* Success */
+.toast-success {
+  background-color: #ffffff !important;
+  color: #065f46 !important;
+  border-left: 6px solid #10b981 !important;
+}
+
+
+/* Error */
+.toast-error {
+  background-color: #ffffff !important;
+  color: #991b1b !important;
+  border-left: 6px solid #ef4444 !important;
+}
+
+
+/* Info */
+.toast-info {
+  background-color: #ffffff !important;
+  color: #1e40af !important;
+  border-left: 6px solid #3b82f6 !important;
+}
+
+
+/* Warning */
+.toast-warning {
+  background-color: #ffffff !important;
+  color: #92400e !important;
+  border-left: 6px solid #f59e0b !important;
+}
