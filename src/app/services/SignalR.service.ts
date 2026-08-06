@@ -8,13 +8,16 @@ import { ToastrService } from 'ngx-toastr';
 export class SignalRService {
 
 
+private notificationSound = new Audio(
+  'sounds/new-notification.mp3'
+);
   private hubConnection!: signalR.HubConnection;
 
 
   private _AuthService = inject(AuthService);
 
   private ngZone = inject(NgZone);
-private _Toastr = inject(ToastrService);
+  private _Toastr = inject(ToastrService);
 
 
   // Signals
@@ -150,6 +153,7 @@ private _Toastr = inject(ToastrService);
     data.title
     );
 
+    this.playNotificationSound();
 
 
 
@@ -286,7 +290,13 @@ private _Toastr = inject(ToastrService);
 
 
 
+playNotificationSound() {
+  this.notificationSound.currentTime = 0;
 
+  this.notificationSound.play().catch(error => {
+    console.log('Sound Error:', error);
+  });
+}
 
   
   setUnreadCount(count:number){
