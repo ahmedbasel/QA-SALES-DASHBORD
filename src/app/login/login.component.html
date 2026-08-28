@@ -1,100 +1,198 @@
-<div class="min-h-screen flex items-center justify-center bg-gray-50/50 px-4 font-sans antialiased">
-  
-  <div class="w-full max-w-md bg-white rounded-[2.5rem] shadow-2xl shadow-indigo-100/50 border border-slate-100 p-10 relative overflow-hidden">
-    
-    <div class="absolute -top-24 -right-24 w-48 h-48 bg-indigo-50 rounded-full blur-3xl opacity-50"></div>
+
+<div class="min-h-screen flex items-center justify-center bg-[#F8FAFC] px-4 font-sans antialiased">
+
+  <div class="w-full max-w-md bg-white rounded-[2.5rem] shadow-xl shadow-slate-200/50 border border-[#E4E7EC] p-10 relative overflow-hidden">
+
+    <div class="absolute -top-24 -right-24 w-48 h-48 bg-[#EFF6FF] rounded-full blur-3xl opacity-70"></div>
 
     <div class="text-center relative z-10 mb-10">
-      <div class="w-16 h-16 bg-indigo-600 rounded-2xl flex items-center justify-center text-white shadow-xl shadow-indigo-200 mx-auto mb-6 rotate-3">
+
+      <div class="w-16 h-16 bg-[#2563EB] rounded-2xl flex items-center justify-center text-white shadow-xl shadow-blue-100 mx-auto mb-6 rotate-3">
         <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
         </svg>
       </div>
-      <h2 class="text-3xl font-extrabold text-slate-800 tracking-tight">Welcome Back</h2>
-      <p class="text-slate-400 text-sm mt-2 font-medium">Please enter your credentials to login</p>
+
+      <h2 class="text-3xl font-extrabold text-[#17212B] tracking-tight">
+        Welcome Back
+      </h2>
+
+      <p class="text-[#667085] text-sm mt-2 font-medium">
+        Please enter your credentials to login
+      </p>
+
     </div>
 
     <form [formGroup]="login" (ngSubmit)="getdata(login)" class="space-y-6 relative z-10">
 
+      <!-- Email / Username -->
       <div class="space-y-1.5">
-        <label class="text-xs font-bold text-slate-500 uppercase tracking-widest ml-1">
+
+        <label class="text-xs font-bold text-[#667085] uppercase tracking-widest ml-1">
           Email or Username
         </label>
+
         <div class="relative group">
-          <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-indigo-500 transition-colors">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.206" />
+
+          <span class="absolute left-4 top-1/2 -translate-y-1/2 text-[#98A2B3] group-focus-within:text-[#2563EB] transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
+              viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.206" />
             </svg>
           </span>
-          <input formControlName="emailOrUserName" type="text" placeholder="name@company.com"
-            class="w-full pl-12 pr-4 py-3.5 bg-slate-50 border-none ring-1 ring-slate-200 rounded-2xl text-sm focus:ring-2 focus:ring-indigo-500 focus:bg-white outline-none transition-all">
+
+          <input
+            formControlName="emailOrUserName"
+            type="text"
+            placeholder="name@company.com"
+            class="w-full pl-12 pr-4 py-3.5 bg-[#F8FAFC] border-none ring-1 ring-[#E4E7EC] rounded-2xl text-sm text-[#344054] focus:ring-2 focus:ring-[#2563EB] focus:bg-white outline-none transition-all">
         </div>
 
         @if(login.get('emailOrUserName')?.touched && login.get('emailOrUserName')?.invalid){
-          <div class="flex items-center gap-1 mt-1 text-rose-500 text-[11px] font-bold ml-1 animate-pulse">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor">
-              <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+
+          <div class="flex items-center gap-1 mt-1 text-[#C73E3A] text-[11px] font-bold ml-1">
+
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3"
+              viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd"
+                d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
+                clip-rule="evenodd" />
             </svg>
+
             <span>Please enter a valid email or username</span>
+
           </div>
+
         }
 
-       
       </div>
 
+
+      <!-- Password -->
       <div class="space-y-1.5">
-        <label class="text-xs font-bold text-slate-500 uppercase tracking-widest ml-1">
+
+        <label class="text-xs font-bold text-[#667085] uppercase tracking-widest ml-1">
           Password
         </label>
+
         <div class="relative group">
-          <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-indigo-500 transition-colors">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+
+          <span class="absolute left-4 top-1/2 -translate-y-1/2 text-[#98A2B3] group-focus-within:text-[#2563EB] transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
+              viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
             </svg>
           </span>
-          <input formControlName="password" type="password" placeholder="••••••••"
-            class="w-full pl-12 pr-4 py-3.5 bg-slate-50 border-none ring-1 ring-slate-200 rounded-2xl text-sm focus:ring-2 focus:ring-indigo-500 focus:bg-white outline-none transition-all">
+
+          <input
+            formControlName="password"
+            type="password"
+            placeholder="••••••••"
+            class="w-full pl-12 pr-4 py-3.5 bg-[#F8FAFC] border-none ring-1 ring-[#E4E7EC] rounded-2xl text-sm text-[#344054] focus:ring-2 focus:ring-[#2563EB] focus:bg-white outline-none transition-all">
         </div>
-        
+
         @if(login.get('password')?.touched && login.get('password')?.hasError('required')){
-          <div class="flex items-center gap-1 mt-1 text-rose-500 text-[11px] font-bold ml-1">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor">
-              <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+
+          <div class="flex items-center gap-1 mt-1 text-[#C73E3A] text-[11px] font-bold ml-1">
+
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3"
+              viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd"
+                d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4h2a1 1 0 100-2h-2a1 1 0 100 2zm1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
+                clip-rule="evenodd" />
             </svg>
+
             <span>Password is required</span>
+
           </div>
+
         }
+
       </div>
 
+
+      <!-- Submit -->
       <div class="pt-2">
+
         @if(isloading){
-          <button disabled type="button" 
-            class="w-full bg-slate-100 text-slate-400 rounded-2xl py-4 font-bold flex items-center justify-center cursor-not-allowed border border-slate-200">
-            <svg class="animate-spin h-5 w-5 mr-3 text-indigo-600" viewBox="0 0 24 24">
-              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+
+          <button
+            disabled
+            type="button"
+            class="w-full bg-[#F2F4F7] text-[#98A2B3] rounded-2xl py-4 font-bold flex items-center justify-center cursor-not-allowed border border-[#E4E7EC]">
+
+            <svg class="animate-spin h-5 w-5 mr-3 text-[#2563EB]" viewBox="0 0 24 24">
+
+              <circle
+                class="opacity-25"
+                cx="12"
+                cy="12"
+                r="10"
+                stroke="currentColor"
+                stroke-width="4">
+              </circle>
+
+              <path
+                class="opacity-75"
+                fill="currentColor"
+                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+              </path>
+
             </svg>
+
             Authenticating...
+
           </button>
+
         } @else {
-          <button type="submit" 
-            class="w-full bg-indigo-600 text-white rounded-2xl py-4 font-bold text-base shadow-lg shadow-indigo-100 hover:bg-indigo-700 hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-200">
+
+          <button
+            type="submit"
+            class="w-full bg-[#2563EB] text-white rounded-2xl py-4 font-bold text-base shadow-lg shadow-blue-100 hover:bg-[#1D4ED8] hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-200">
+
             Login to Account
+
           </button>
+
         }
+
       </div>
 
+
+      <!-- Error -->
       @if(errorr?.statusCode==401){
-        <div class="bg-rose-50 border border-rose-100 rounded-2xl p-4 flex items-center gap-3">
+
+        <div class="bg-[#FEF3F2] border border-[#FECACA] rounded-2xl p-4 flex items-center gap-3">
+
           <div class="p-2 bg-white rounded-xl shadow-sm">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-rose-600" viewBox="0 0 20 20" fill="currentColor">
-              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" />
+
+            <svg xmlns="http://www.w3.org/2000/svg"
+              class="h-5 w-5 text-[#C73E3A]"
+              viewBox="0 0 20 20"
+              fill="currentColor">
+
+              <path fill-rule="evenodd"
+                d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"
+                clip-rule="evenodd" />
+
             </svg>
+
           </div>
-          <span class="text-xs font-bold text-rose-700">Invalid email or password. Please try again.</span>
+
+          <span class="text-xs font-bold text-[#B42318]">
+            Invalid email or password. Please try again.
+          </span>
+
         </div>
+
       }
 
     </form>
+
   </div>
+
 </div>
+

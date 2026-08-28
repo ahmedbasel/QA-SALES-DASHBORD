@@ -20,7 +20,7 @@ export class RequetToComponent {
     iserror:boolean=false
     showSuccess: boolean = false;
     req=new FormGroup({
-    committeeName: new FormControl(null),
+    committeeName: new FormControl(null,[Validators.required]),
     numberOfAttendance: new FormControl(null),
     workOrder : new FormControl(null,[Validators.required]),
     packingListUploadId:new FormControl(null),

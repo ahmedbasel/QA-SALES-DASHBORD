@@ -44,6 +44,9 @@ getdata(form:any){
         console.log(res.data);
      
          this.isdone=true
+         setTimeout(()=>{
+          this.isdone=false
+         },3000)
         this._AuthService.getuserdata().subscribe({
           next:(res)=>{
             console.log(res);
@@ -54,7 +57,7 @@ getdata(form:any){
           },
           error:(err)=>{
             console.log(err);
-            this.isdone=true
+           
           }
         })
        
@@ -63,6 +66,10 @@ getdata(form:any){
       error:(err)=>
       {
         console.log(err);
+        this.iserror=true
+        setTimeout(()=>{
+          this.iserror=false
+        },3000)
         
       }
     })

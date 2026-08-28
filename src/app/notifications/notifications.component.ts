@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, effect, inject, OnInit } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { NotificationService } from '../services/Notification.service';
 import { SignalRService } from '../services/SignalR.service';
@@ -34,7 +34,36 @@ export class NotificationsComponent implements OnInit {
 
   pages: number[] = [];
 
+constructor() {
 
+ effect(() => {
+
+    const change = this._SignalRService.appointmentChanged();
+
+
+    if(change){
+
+
+      console.log(
+        "Notifacttttttion:",
+        change
+      );
+
+
+      this.loadNotifications()
+
+
+     
+
+
+      this._SignalRService.appointmentChanged.set(null);
+
+    }
+
+
+  });
+
+}
 
   ngOnInit(): void {
 
@@ -61,7 +90,9 @@ export class NotificationsComponent implements OnInit {
           this.allNotifications = res.data.dataResults;
 
 
-          this.totalCount = this.allNotifications.length;
+          this.totalCount = res.data.totalCount;
+          console.log(this.totalCount);
+          
 
 
 
@@ -71,7 +102,7 @@ export class NotificationsComponent implements OnInit {
           ).length;
 
 
-          this._NotificationService.setUnreadCount(unread);
+          this._SignalRService.setUnreadCount(unread);
 
 
 
@@ -108,7 +139,7 @@ export class NotificationsComponent implements OnInit {
   changePage(){
 
 
-    let start = (this.pageNumber - 1) * this.pageSize;
+    let start = (this.pageNumber - 1) * this.pageSize; 
 
 
     let end = start + this.pageSize;

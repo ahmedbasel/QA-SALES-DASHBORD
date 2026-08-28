@@ -38,11 +38,7 @@ getNotifications(
 
 
 
-  setUnreadCount(count:number){
-
-    this.unreadCountSubject.next(count);
-
-  }
+ 
 
 getUnreadCount(){
 

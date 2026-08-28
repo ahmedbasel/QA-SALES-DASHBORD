@@ -1,145 +1,224 @@
-<div class="flex min-h-screen bg-slate-50 font-sans antialiased">
-  
+<div class="flex min-h-screen bg-[#f4f6f8] font-sans antialiased">
+
   <main class="flex-1 flex flex-col min-w-0 overflow-y-auto">
-    
-   
-    <div class="bg-white border-b border-slate-200 px-6 sm:px-8 py-6 text-center shrink-0">
-      <h1 class="text-xl sm:text-2xl font-bold text-slate-800">Sales Management</h1>
-      <p class="text-slate-500 text-xs sm:text-sm mt-0.5">Create and manage your quality check requests</p>
-    </div>
 
-    
-    <div class="p-4 sm:p-8 flex-1">
-      <div class="max-w-4xl mx-auto"> 
-        <form [formGroup]="req" (ngSubmit)="submit()" class="bg-white rounded-2xl sm:rounded-3xl shadow-sm border border-slate-200/80 overflow-hidden">
-          
-         
-          <div class="bg-indigo-600 px-6 sm:px-8 py-8 sm:py-10 text-white text-center relative overflow-hidden">
-            <h2 class="text-xl sm:text-2xl font-bold">New Request to Quality</h2>
-            <p class="text-indigo-100 text-xs sm:text-sm opacity-90 mt-1">Please fill all required fields carefully</p>
-            <div class="absolute -top-12 -right-12 w-32 h-32 bg-indigo-500 rounded-full blur-2xl opacity-40 pointer-events-none"></div>
-          </div>
 
-          
-          <div class="p-6 sm:p-10 space-y-6 sm:space-y-8">
-            
-            
-            <div class="space-y-1.5">
-              <label class="text-xs font-bold text-slate-500 uppercase tracking-wider ml-0.5">
-                Committee Name <span class="text-rose-500">*</span>
-              </label>
-              <input type="text" formControlName="committeeName" placeholder="Enter committee name"
-                class="w-full rounded-xl bg-slate-50 border border-slate-200 focus:border-indigo-500 focus:bg-white focus:ring-2 focus:ring-indigo-500/20 transition-all py-3 px-4 text-sm font-medium text-slate-700 outline-none">
-              
-              @if (req.get('committeeName')?.touched && req.get('committeeName')?.hasError('required')) {
-                <p class="text-xs text-rose-500 font-semibold mt-1 ml-1">Committee Name is required</p>
-              }
-            </div>
+<div class="bg-white border-b border-slate-200 px-6 sm:px-8 py-6 text-center shrink-0">
+  <h1 class="text-xl sm:text-2xl font-bold text-[#16324F]">Sales Management</h1>
+  <p class="text-slate-500 text-xs sm:text-sm mt-1">Create and manage your quality check requests</p>
+</div>
 
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div class="space-y-1.5">
-                <label class="text-xs font-bold text-slate-500 uppercase tracking-wider ml-0.5">Number of Attendance</label>
-                <input type="number" formControlName="numberOfAttendance" placeholder="0"
-                  class="w-full rounded-xl bg-slate-50 border border-slate-200 focus:border-indigo-500 focus:bg-white focus:ring-2 focus:ring-indigo-500/20 transition-all py-3 px-4 text-sm font-medium text-slate-700 outline-none">
-              </div>
+<div class="p-4 sm:p-8 flex-1">
+  <div class="max-w-4xl mx-auto">
 
-              <div class="space-y-1.5">
-                <label class="text-xs font-bold text-slate-500 uppercase tracking-wider ml-0.5">
-                  Work Order <span class="text-rose-500">*</span>
-                </label>
-                <input type="text" formControlName="workOrder" placeholder="e.g. WO-9042"
-                  class="w-full rounded-xl bg-slate-50 border border-slate-200 focus:border-indigo-500 focus:bg-white focus:ring-2 focus:ring-indigo-500/20 transition-all py-3 px-4 text-sm font-semibold font-mono text-slate-700 outline-none">
-                
-                @if (req.get('workOrder')?.touched && req.get('workOrder')?.hasError('required')) {
-                  <p class="text-xs text-rose-500 font-semibold mt-1 ml-1">Work Order is required</p>
-                }
-              </div>
-            </div>
+    <form
+      [formGroup]="req"
+      (ngSubmit)="submit()"
+      class="bg-white rounded-2xl sm:rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
 
-           
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              
-              
-              <div class="space-y-1.5">
-                <label class="text-xs font-bold text-slate-500 uppercase tracking-wider ml-0.5">Packing List File</label>
-                <div class="relative group">
-                  <input type="file" (change)="onFileChange($event)"
-                    class="w-full rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50 px-4 py-8 text-sm
-                           file:hidden cursor-pointer hover:bg-indigo-50/40 hover:border-indigo-300 transition-all text-center">
-                  
-                  <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none space-y-1.5 group-hover:text-indigo-600 transition-colors">
-                    <div class="p-2.5 rounded-full bg-white shadow-sm text-slate-400 group-hover:text-indigo-600 group-hover:scale-110 transition-all">
-                      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
-                      </svg>
-                    </div>
-                    <p class="text-xs sm:text-sm font-bold text-slate-600 group-hover:text-indigo-600">Click to upload Packing List</p>
-                    <p class="text-[10px] text-slate-400 font-medium uppercase tracking-wider">PDF, Excel, or Word only</p>
-                  </div>
-                </div>
-              </div>
+      <div class="bg-[#16324F] px-6 sm:px-8 py-8 sm:py-10 text-white text-center relative overflow-hidden">
 
-             
-              <div class="space-y-1.5">
-                <label class="text-xs font-bold text-slate-500 uppercase tracking-wider ml-0.5">Approved ITP File</label>
-                <div class="relative group">
-                  <input type="file" (change)="onFileChange2($event)"
-                    class="w-full rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50 px-4 py-8 text-sm
-                           file:hidden cursor-pointer hover:bg-indigo-50/40 hover:border-indigo-300 transition-all text-center">
-                  
-                  <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none space-y-1.5 group-hover:text-indigo-600 transition-colors">
-                    <div class="p-2.5 rounded-full bg-white shadow-sm text-slate-400 group-hover:text-indigo-600 group-hover:scale-110 transition-all">
-                      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
-                      </svg>
-                    </div>
-                    <p class="text-xs sm:text-sm font-bold text-slate-600 group-hover:text-indigo-600">Click to upload Approved ITP</p>
-                    <p class="text-[10px] text-slate-400 font-medium uppercase tracking-wider">PDF, Excel, or Word only</p>
-                  </div>
-                </div>
-              </div>
+        <div class="relative z-10">
+          <h2 class="text-xl sm:text-2xl font-bold tracking-tight">
+            New Request to Quality
+          </h2>
 
-            </div>
+          <p class="text-slate-300 text-xs sm:text-sm mt-2">
+            Please fill all required fields carefully
+          </p>
+        </div>
 
-            
-            <div class="pt-4 space-y-4">
-              <div class="flex justify-end">
-                <button type="submit" [disabled]="req.invalid || isloading" 
-                  class="w-full sm:w-auto min-w-[200px] px-8 py-3.5 bg-indigo-600 text-white font-bold text-sm rounded-xl shadow-lg shadow-indigo-100 hover:bg-indigo-700 active:scale-[0.99] transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2">
-                  @if (isloading) {
-                    <i class="fa-solid fa-spinner fa-spin text-base"></i>
-                    <span>Submitting...</span>
-                  } @else {
-                    <span>Submit Request</span>
-                  }
-                </button>
-              </div>
+        <div class="absolute -top-16 -right-16 w-40 h-40 bg-[#24557A] rounded-full opacity-40"></div>
+        <div class="absolute -bottom-20 -left-16 w-44 h-44 bg-[#3B82A0] rounded-full opacity-20"></div>
 
-             
-              @if (isdone) {
-                <div class="p-4 text-xs sm:text-sm font-bold text-emerald-800 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center gap-2.5" role="alert">
-                  <svg class="w-5 h-5 text-emerald-600 shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
-                  </svg>
-                  <span>Request has been submitted successfully!</span>
-                </div>
-              }
-
-              
-              @if (iserror) {
-                <div class="p-4 text-xs sm:text-sm font-bold text-rose-800 rounded-xl bg-rose-50 border border-rose-200 flex items-center gap-2.5" role="alert">
-                  <svg class="w-5 h-5 text-rose-600 shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                    <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
-                  </svg>
-                  <span>Something went wrong. Please check your data and try again.</span>
-                </div>
-              }
-            </div>
-
-          </div>
-        </form>
       </div>
-    </div>
+
+      <div class="p-6 sm:p-10 space-y-7 sm:space-y-8">
+
+        <div class="space-y-1.5">
+          <label class="text-xs font-bold text-slate-500 uppercase tracking-wider ml-0.5">
+            Committee Name <span class="text-rose-500">*</span>
+          </label>
+
+          <input
+            type="text"
+            formControlName="committeeName"
+            placeholder="Enter committee name"
+            class="w-full rounded-xl bg-slate-50 border border-slate-200 focus:border-[#24557A] focus:bg-white focus:ring-2 focus:ring-[#24557A]/20 transition-all py-3 px-4 text-sm font-medium text-slate-700 outline-none">
+
+          @if (req.get('committeeName')?.touched && req.get('committeeName')?.hasError('required')) {
+            <p class="text-xs text-rose-500 font-semibold mt-1 ml-1">
+              Committee Name is required
+            </p>
+          }
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+          <div class="space-y-1.5">
+            <label class="text-xs font-bold text-slate-500 uppercase tracking-wider ml-0.5">
+              Number of Attendance
+            </label>
+
+            <input
+              type="number"
+              formControlName="numberOfAttendance"
+              placeholder="0"
+              class="w-full rounded-xl bg-slate-50 border border-slate-200 focus:border-[#24557A] focus:bg-white focus:ring-2 focus:ring-[#24557A]/20 transition-all py-3 px-4 text-sm font-medium text-slate-700 outline-none">
+          </div>
+
+          <div class="space-y-1.5">
+            <label class="text-xs font-bold text-slate-500 uppercase tracking-wider ml-0.5">
+              Work Order <span class="text-rose-500">*</span>
+            </label>
+
+            <input
+              type="text"
+              formControlName="workOrder"
+              placeholder="e.g. WO-9042"
+              class="w-full rounded-xl bg-slate-50 border border-slate-200 focus:border-[#24557A] focus:bg-white focus:ring-2 focus:ring-[#24557A]/20 transition-all py-3 px-4 text-sm font-semibold font-mono text-slate-700 outline-none">
+
+            @if (req.get('workOrder')?.touched && req.get('workOrder')?.hasError('required')) {
+              <p class="text-xs text-rose-500 font-semibold mt-1 ml-1">
+                Work Order is required
+              </p>
+            }
+          </div>
+
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+          <div class="space-y-1.5">
+
+            <label class="text-xs font-bold text-slate-500 uppercase tracking-wider ml-0.5">
+              Packing List File
+            </label>
+
+            <div class="relative group">
+
+              <input
+                type="file"
+                (change)="onFileChange($event)"
+                class="w-full rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50 px-4 py-8 text-sm file:hidden cursor-pointer hover:bg-slate-100 hover:border-[#3B82A0] transition-all text-center">
+
+              <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none space-y-1.5">
+
+                <div class="p-2.5 rounded-full bg-white shadow-sm text-slate-400 group-hover:text-[#24557A] group-hover:scale-110 transition-all">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+                  </svg>
+                </div>
+
+                <p class="text-xs sm:text-sm font-bold text-slate-600 group-hover:text-[#24557A]">
+                  Click to upload Packing List
+                </p>
+
+                <p class="text-[10px] text-slate-400 font-medium uppercase tracking-wider">
+                  PDF, Excel, or Word only
+                </p>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="space-y-1.5">
+
+            <label class="text-xs font-bold text-slate-500 uppercase tracking-wider ml-0.5">
+              Approved ITP File
+            </label>
+
+            <div class="relative group">
+
+              <input
+                type="file"
+                (change)="onFileChange2($event)"
+                class="w-full rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50 px-4 py-8 text-sm file:hidden cursor-pointer hover:bg-slate-100 hover:border-[#3B82A0] transition-all text-center">
+
+              <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none space-y-1.5">
+
+                <div class="p-2.5 rounded-full bg-white shadow-sm text-slate-400 group-hover:text-[#24557A] group-hover:scale-110 transition-all">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+                  </svg>
+                </div>
+
+                <p class="text-xs sm:text-sm font-bold text-slate-600 group-hover:text-[#24557A]">
+                  Click to upload Approved ITP
+                </p>
+
+                <p class="text-[10px] text-slate-400 font-medium uppercase tracking-wider">
+                  PDF, Excel, or Word only
+                </p>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="pt-4 space-y-4">
+
+          <div class="flex justify-end">
+
+            <button
+              type="submit"
+              [disabled]="req.invalid || isloading"
+              class="w-full sm:w-auto min-w-[200px] px-8 py-3.5 bg-[#16324F] text-white font-bold text-sm rounded-xl shadow-lg shadow-slate-300/40 hover:bg-[#24557A] active:scale-[0.99] transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2">
+
+              @if (isloading) {
+                <i class="fa-solid fa-spinner fa-spin text-base"></i>
+                <span>Submitting...</span>
+              } @else {
+                <span>Submit Request</span>
+              }
+
+            </button>
+
+          </div>
+
+          @if (isdone) {
+
+            <div class="p-4 text-xs sm:text-sm font-bold text-emerald-800 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center gap-2.5">
+
+              <svg class="w-5 h-5 text-emerald-600 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+              </svg>
+
+              <span>Request has been submitted successfully!</span>
+
+            </div>
+
+          }
+
+          @if (iserror) {
+
+            <div class="p-4 text-xs sm:text-sm font-bold text-rose-800 rounded-xl bg-rose-50 border border-rose-200 flex items-center gap-2.5">
+
+              <svg class="w-5 h-5 text-rose-600 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 0 012 0zm-1-9a1 1 0 001 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+              </svg>
+
+              <span>Something went wrong. Please check your data and try again.</span>
+
+            </div>
+
+          }
+
+        </div>
+
+      </div>
+
+    </form>
+
+  </div>
+</div>
+
+
   </main>
+
 </div>
